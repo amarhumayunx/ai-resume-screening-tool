@@ -1,0 +1,36 @@
+# Resume Screening Tool – configuration
+
+paths:
+  data: "data/sample_resumes.csv"
+  models: "models"
+  log_file: "logs/app.log"
+
+model:
+  classifier: "logistic"  # logistic | rf | svm | xgb
+  use_calibration: true
+  class_weight: "balanced"
+  cv_folds: 5
+  test_size: 0.2
+  random_state: 42
+  tfidf:
+    max_features: 5000
+    min_df: 1
+    max_df: 0.95
+    ngram_range: [1, 2]
+    stop_words: "english"
+
+preprocessing:
+  use_lemmatization: true
+  max_input_chars: 100_000
+
+ui:
+  default_threshold: 0.5
+  positive_class: "fit"
+  history_max_entries: 100
+
+logging:
+  level: "INFO"
+
+validation:
+  max_resume_chars: 100_000
+  disallow_pattern: ""  # regex; empty = no block
